@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Game Engine - Editor</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .editor-screen {
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    .editor-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 20px;
+      border-bottom: 1px solid hsl(var(--prey-200));
+      background: hsl(var(--white));
+    }
+
+    .editor-toolbar-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .editor-toolbar-left .logo-text {
+      font-size: 1rem;
+    }
+
+    .editor-project-name {
+      font-size: 0.875rem;
+      color: hsl(var(--prey-400));
+      padding-left: 12px;
+      border-left: 1px solid hsl(var(--prey-200));
+    }
+
+    .btn-back {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      background: hsl(var(--prey-100));
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.8125rem;
+      font-weight: 500;
+      color: hsl(var(--grey-700));
+      transition: all 0.15s ease;
+    }
+
+    .btn-back:hover {
+      background: hsl(var(--prey-200));
+    }
+
+    .editor-canvas-area {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: hsl(var(--prey-100));
+      padding: 20px;
+    }
+
+    .editor-canvas {
+      background: hsl(var(--white));
+      border-radius: 12px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+    }
+
+    .editor-placeholder {
+      text-align: center;
+      color: hsl(var(--prey-400));
+    }
+
+    .editor-placeholder h2 {
+      font-size: 1.25rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+      color: hsl(var(--grey-700));
+    }
+
+    .editor-placeholder p {
+      font-size: 0.875rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="editor-screen">
+    <div class="editor-toolbar">
+      <div class="editor-toolbar-left">
+        <a href="index.html" class="btn-back">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M19 12H5M12 19l-7-7 7-7"/>
+          </svg>
+          Voltar
+        </a>
+        <span class="editor-project-name" id="editor-project-name">Projeto</span>
+      </div>
+      <button class="theme-toggle" id="theme-toggle" title="Alternar tema">
+        <svg class="theme-icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="5"/>
+          <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>
+        </svg>
+        <svg class="theme-icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/>
+        </svg>
+      </button>
+    </div>
+    <div class="editor-canvas-area">
+      <div class="editor-placeholder">
+        <h2>Editor de Nível</h2>
+        <p>Em breve: arraste e solte blocos, inimigos e itens aqui.</p>
+      </div>
+    </div>
+  </div>
+  <script type="module" src="js/theme.js"></script>
+  <script>
+    document.getElementById('theme-toggle').addEventListener('click', () => {
+      import('./js/theme.js').then(m => m.toggleTheme())
+    })
+  </script>
+  <script>
+    try {
+      const project = JSON.parse(localStorage.getItem('gameEngineCurrentProject'))
+      if (project) {
+        document.getElementById('editor-project-name').textContent = project.name
+      }
+    } catch (e) {}
+  </script>
+</body>
+</html>
